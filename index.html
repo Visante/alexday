@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Хрещення ALEX</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=Comfortaa:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(180deg, #f7f3ea 0%, #eef3e6 100%);
+    overflow-x: hidden;
+    color: #55614d;
+}
+
+.container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Анімація появи елементів */
+.fade-in {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hero Section */
+.hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    overflow: hidden;
+}
+
+.hero::before, .hero::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(25px);
+    z-index: 0;
+}
+
+.hero::before {
+    width: 500px;
+    height: 500px;
+    background: rgba(194, 208, 176, 0.3);
+    top: -150px;
+    left: -150px;
+}
+
+.hero::after {
+    width: 400px;
+    height: 400px;
+    background: rgba(255, 240, 220, 0.6);
+    bottom: -100px;
+    right: -100px;
+}
+
+.cloud {
+    position: absolute;
+    background: white;
+    border-radius: 100px;
+    opacity: 0.8;
+    z-index: 1;
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.cloud1 { width: 140px; height: 50px; top: 10%; left: 10%; }
+.cloud2 { width: 180px; height: 60px; top: 25%; right: 8%; animation-delay: 2s; }
+
+.dragon {
+    position: absolute;
+    width: 120px;
+    opacity: 0.15;
+    z-index: 1;
+}
+.dragon1 { top: 15%; right: 15%; transform: rotate(10deg); }
+.dragon2 { bottom: 15%; left: 10%; transform: rotate(-10deg); }
+
+.hero-card {
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(15px);
+    border-radius: 40px;
+    padding: 60px 40px;
+    max-width: 600px;
+    width: 100%;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.05);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.hero-image {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 30px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 8px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 15px 35px rgba(116, 131, 99, 0.15);
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero h1 {
+    font-family: 'Comfortaa', cursive;
+    font-size: 72px;
+    color: #6b7a5a;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.hero p {
+    font-size: 22px;
+    color: #8b927e;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.date {
+    margin-top: 20px;
+    font-size: 30px;
+    font-weight: 800;
+    color: #b49c7b;
+    border-top: 1px solid #e1d5c1;
+    border-bottom: 1px solid #e1d5c1;
+    display: inline-block;
+    padding: 10px 30px;
+}
+
+/* Sections */
+.section {
+    padding: 80px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-family: 'Comfortaa', cursive;
+    font-size: 38px;
+    margin-bottom: 50px;
+    color: #6b7a5a;
+    position: relative;
+}
+
+.section-title::after {
+    content: '✨';
+    display: block;
+    font-size: 20px;
+    margin-top: 10px;
+    color: #b49c7b;
+}
+
+/* Countdown */
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.time-box {
+    background: white;
+    border-radius: 25px;
+    width: 140px;
+    padding: 25px 15px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.04);
+    transition: transform 0.3s ease;
+}
+
+.time-box:hover { transform: translateY(-5px); }
+
+.time-box h2 {
+    font-family: 'Comfortaa', cursive;
+    font-size: 42px;
+    color: #6f7d60;
+}
+
+.time-box span {
+    font-size: 14px;
+    color: #8b927e;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Metrics */
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+}
+
+.metric-card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.04);
+    transition: transform 0.3s ease;
+}
+
+.metric-card:hover { transform: translateY(-5px); }
+
+.metric-icon { font-size: 40px; margin-bottom: 15px; }
+
+.metric-card h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+    color: #8b927e;
+    font-weight: 600;
+}
+
+.metric-card p {
+    font-size: 24px;
+    color: #6f7d60;
+    font-weight: 800;
+}
+
+/* ТАЙМЛАЙН */
+.timeline-container {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+.timeline-container::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, #c2d0b0 5%, #c2d0b0 95%, transparent);
+    border-radius: 4px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 50px;
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.timeline-item:nth-child(even) {
+    justify-content: flex-start;
+}
+
+.timeline-content {
+    width: 45%;
+    background: white;
+    padding: 15px;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.timeline-content:hover { transform: scale(1.02); }
+
+.timeline-content img {
+    width: 100%;
+    border-radius: 15px;
+    display: block;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 24px;
+    height: 24px;
+    background: white;
+    border: 5px solid #b49c7b;
+    border-radius: 50%;
+    z-index: 2;
+    box-shadow: 0 0 0 5px rgba(180, 156, 123, 0.2);
+}
+
+@media(max-width: 768px) {
+    .timeline-container::before { left: 30px; }
+    .timeline-item { justify-content: flex-end !important; }
+    .timeline-content { width: calc(100% - 70px); }
+    .timeline-dot { left: 30px; top: 40px; }
+}
+
+/* Navigation Buttons */
+.navigation {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.nav-btn {
+    text-decoration: none;
+    padding: 25px;
+    border-radius: 30px;
+    background: white;
+    color: #6f7d60;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 800;
+    transition: 0.3s;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+    border: 2px solid transparent;
+}
+
+.nav-btn:hover {
+    transform: translateY(-5px);
+    border-color: #c2d0b0;
+    background: #fafaf5;
+}
+
+/* Program */
+.program {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.program-item {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    background: white;
+    padding: 25px 35px;
+    border-radius: 30px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.04);
+    transition: transform 0.3s ease;
+}
+
+.program-item:hover { transform: translateX(10px); }
+
+.program-icon { font-size: 45px; }
+
+.program-content h3 {
+    font-family: 'Comfortaa', cursive;
+    font-size: 24px;
+    margin-bottom: 5px;
+    color: #6f7d60;
+}
+
+.program-content p { color: #8b927e; font-size: 16px; }
+
+/* RSVP Form */
+.rsvp {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    padding: 50px 40px;
+    border-radius: 40px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.06);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+input, select {
+    border: 2px solid #f0ede6;
+    padding: 20px 25px;
+    border-radius: 20px;
+    background: #faf8f5;
+    font-size: 16px;
+    font-family: 'Nunito', sans-serif;
+    color: #55614d;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+input:focus, select:focus { border-color: #c2d0b0; }
+
+button {
+    border: none;
+    padding: 22px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #a4b58e, #c2d0b0);
+    color: white;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(164, 181, 142, 0.3);
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 25px rgba(164, 181, 142, 0.4);
+}
+
+.success {
+    text-align: center;
+    margin-top: 25px;
+    padding: 20px;
+    background: #eef3e6;
+    border-radius: 20px;
+    font-weight: 700;
+    color: #6b8457;
+    font-size: 18px;
+    display: none;
+}
+
+.footer {
+    text-align: center;
+    padding: 40px 20px 80px;
+    color: #8b927e;
+    font-family: 'Comfortaa', cursive;
+    font-size: 18px;
+}
+
+@media(max-width: 768px) {
+    .hero h1 { font-size: 50px; }
+    .hero p { font-size: 18px; }
+    .hero-card { padding: 40px 20px; }
+    .hero-image { width: 160px; height: 160px; }
+    .time-box { width: 110px; padding: 20px 10px; }
+    .time-box h2 { font-size: 32px; }
+    .program-item { flex-direction: column; text-align: center; }
+    .program-item:hover { transform: translateY(-5px); }
+    .rsvp { padding: 40px 20px; }
+}
+</style>
+</head>
+<body>
+
+<section class="hero fade-in">
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <img class="dragon dragon1" src="https://cdn-icons-png.flaticon.com/512/616/616554.png" alt="dragon">
+    <img class="dragon dragon2" src="https://cdn-icons-png.flaticon.com/512/616/616554.png" alt="dragon">
+
+    <div class="hero-card">
+        <div class="hero-image">
+            <img src="baby.png" alt="Baby">
+        </div>
+        <p>Запрошення на Хрещення</p>
+        <h1>ALEX</h1>
+        <div class="date">22.08.2026</div>
+    </div>
+</section>
+
+<section class="section fade-in">
+    <div class="container">
+        <h2 class="section-title">До свята залишилось</h2>
+        <div class="countdown">
+            <div class="time-box">
+                <h2 id="days">00</h2>
+                <span>Днів</span>
+            </div>
+            <div class="time-box">
+                <h2 id="hours">00</h2>
+                <span>Годин</span>
+            </div>
+            <div class="time-box">
+                <h2 id="minutes">00</h2>
+                <span>Хвилин</span>
+            </div>
+            <div class="time-box">
+                <h2 id="seconds">00</h2>
+                <span>Секунд</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section fade-in">
+    <div class="container">
+        <h2 class="section-title">Метрика Малюка</h2>
+        <div class="metrics">
+            <div class="metric-card">
+                <div class="metric-icon">🍼</div>
+                <h3>Дата Народження</h3>
+                <p>11.10.2025</p>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon">⚖️</div>
+                <h3>Вага</h3>
+                <p>3840 г</p>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon">📏</div>
+                <h3>Зріст</h3>
+                <p>53 см</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section fade-in">
+    <div class="container">
+        <h2 class="section-title">Як підростає Алекс</h2>
+        <div class="timeline-container" id="timeline">
+        </div>
+    </div>
+</section>
+
+<section class="section fade-in">
+    <div class="container">
+        <h2 class="section-title">Локації</h2>
+        <div class="navigation">
+            <a class="nav-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Собор+Покрова+Пресвятой+Богородицы+и+Андрея+Первозванного/@48.106383,11.5620774,17z/data=!3m1!4b1!4m6!3m5!1s0x479ddf17910a316b:0x7c9263636bded2be!8m2!3d48.1063794!4d11.5646523!16s%2Fm%2F0286b8w?entry=ttu&g_ep=EgoyMDI2MDUxNy4wIKXMDSoASAFQAw%3D%3D">
+                ⛪ Церква
+            </a>
+            <a class="nav-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Thalassa+Sendling/@48.1113379,11.5146543,17z/data=!3m1!4b1!4m6!3m5!1s0x479dd8c344ba53db:0xe95b6980ff7e356c!8m2!3d48.1113343!4d11.5172292!16s%2Fg%2F11gbz9wlkd?entry=ttu&g_ep=EgoyMDI2MDUyNS4wIKXMDSoASAFQAw%3D%3D">
+                🍽️ Ресторан
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="section fade-in">
+    <div class="container">
+        <h2 class="section-title">Програма Дня</h2>
+        <div class="program">
+            <div class="program-item">
+                <div class="program-icon">⛪</div>
+                <div class="program-content">
+                    <h3>Таїнство Хрещення</h3>
+                    <p>13:00 — Собор Покрова Пресвятої Богородиці</p>
+                </div>
+            </div>
+            <div class="program-item">
+                <div class="program-icon">🎉</div>
+                <div class="program-content">
+                    <h3>Святковий Обід</h3>
+                    <p>15:30 — Thalassa Sendling</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section fade-in">
+    <div class="container">
+        <h2 class="section-title">Підтвердження Присутності</h2>
+        <div class="rsvp">
+            <!-- ЗАМІНИ YOUR_FORM_ID на свій ID з Formspree (формат: https://formspree.io/f/abcdwxyz) -->
+            <form id="rsvpForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                <input type="text" name="Ім'я та прізвище" placeholder="Ваше ім'я та прізвище" required>
+                <input type="number" name="Кількість гостей" placeholder="Кількість гостей" required>
+                <select name="Чи будуть на святі" required>
+                    <option value="" disabled selected>Чи будете на святі?</option>
+                    <option value="Так">Так, з радістю будемо ❤️</option>
+                    <option value="Ні">На жаль, не зможемо 😔</option>
+                </select>
+                <button type="submit">Надіслати відповідь</button>
+            </form>
+
+            <div class="success" id="successMsg">
+                Дякуємо за відповідь! Вашу присутність підтверджено. ❤️
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="footer fade-in">
+З любов’ю чекаємо вас на особливому святі маленького Алекса ✨
+</div>
+
+<script>
+    // 1. Таймер зворотного відліку
+    const targetDate = new Date("August 22, 2026 13:00:00").getTime();
+
+    setInterval(function(){
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+
+        if (distance > 0) {
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerHTML = String(days).padStart(2, '0');
+            document.getElementById("hours").innerHTML = String(hours).padStart(2, '0');
+            document.getElementById("minutes").innerHTML = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").innerHTML = String(seconds).padStart(2, '0');
+        }
+    }, 1000);
+
+    // 2. Генерація таймлайну (точні назви твоїх 13 фото)
+    const photos = [
+        "111.jpeg", "112.jpeg", "113.jpeg", "114.jpeg", "115.jpeg",
+        "116.jpeg", "117.jpeg", "118.jpeg", "119.jpeg", "1110.jpeg",
+        "1111.jpeg", "1112.jpeg", "1113.jpeg"
+    ];
+
+    const timeline = document.getElementById('timeline');
+
+    photos.forEach(photo => {
+        timeline.innerHTML += `
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <img src="${photo}" alt="Фото Алекса" loading="lazy">
+                </div>
+            </div>
+        `;
+    });
+
+    // 3. Анімація появи елементів під час скролінгу
+    const faders = document.querySelectorAll('.fade-in');
+    const appearOptions = {
+        threshold: 0.15,
+        rootMargin: "0px 0px -50px 0px"
+    };
+
+    const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+        });
+    }, appearOptions);
+
+    faders.forEach(fader => {
+        appearOnScroll.observe(fader);
+    });
+
+    // 4. Відправка форми через Formspree (без перезавантаження сторінки)
+    const form = document.getElementById('rsvpForm');
+    const successMsg = document.getElementById('successMsg');
+
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const data = new FormData(form);
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: data,
+                headers: { 'Accept': 'application/json' }
+            });
+            if (response.ok) {
+                form.style.display = 'none';
+                successMsg.style.display = 'block';
+            } else {
+                alert('Сталася помилка. Спробуйте ще раз.');
+            }
+        } catch (error) {
+            alert('Сталася помилка з\'єднання. Спробуйте ще раз.');
+        }
+    });
+</script>
+
+</body>
+</html>
